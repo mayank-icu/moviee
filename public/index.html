@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff7eb">
+  <title>Frame by Frame</title>
+  <link rel="icon" type="image/webp" href="/assets/stickers/popcorn.webp">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main id="profiles" class="profiles">
+    <div class="picker">
+      <img class="picker-art" src="/assets/cozy-movie-night.webp" width="960" height="540" alt="" fetchpriority="high">
+      <div class="picker-content">
+        <h1 data-t="choose">Who’s watching?</h1>
+        <div class="choices">
+          <button type="button" class="choice" data-profile="Mayank"><span class="avatar" aria-hidden="true"><img src="/assets/stickers/bear.webp" width="100" height="100" alt=""></span><span>Mayank</span></button>
+          <button type="button" class="choice" data-profile="Siyue"><span class="avatar siyue" aria-hidden="true"><img src="/assets/stickers/bunny.webp" width="100" height="100" alt=""></span><span>Siyue</span></button>
+        </div>
+        <p id="profile-error" role="status" hidden></p>
+      </div>
+    </div>
+  </main>
+
+  <main id="watch" class="watch" hidden>
+    <header class="watch-header">
+      <div class="brand"><img class="brand-icon" src="/assets/stickers/popcorn.webp" width="40" height="40" alt=""><span data-t="brand">Frame by Frame</span></div>
+      <div class="presence" id="presence" role="status"></div>
+      <button id="switch-profile" class="profile-button" type="button" data-label="switchProfile"><span class="avatar" aria-hidden="true"></span><span class="profile-name"></span></button>
+    </header>
+    <div class="layout">
+      <section class="film" data-label="movieSection">
+        <h1 id="movie-title"></h1>
+        <div class="screen" id="screen">
+          <div class="frame" id="frame">
+            <video id="video" playsinline webkit-playsinline preload="metadata" data-label="movieSection"></video>
+            <div class="subtitle-overlay" id="subtitle-overlay" lang="zh-Hans" hidden><span></span></div>
+            <button type="button" id="reveal-controls" class="reveal-controls" data-label="showControls" aria-controls="player-overlay" aria-expanded="false"></button>
+            <button type="button" class="big-play" id="big-play" data-label="play"><span data-icon="play"></span></button>
+            <div id="player-note" class="player-note" role="status" hidden></div>
+          </div>
+          <div class="controls" id="player-overlay">
+            <div class="timeline">
+              <span class="time" id="time-now">00:00</span>
+              <input type="range" id="seek" min="0" max="0" step="0.05" value="0" data-label="seek" disabled>
+              <span class="time end" id="time-end">--:--</span>
+            </div>
+            <div class="control-row">
+              <div class="buttons">
+                <button class="icon-button" type="button" id="play" data-label="play"><span data-icon="play"></span></button>
+                <button class="icon-button" type="button" id="rewind" data-label="rewind"><span data-icon="back"></span></button>
+                <button class="icon-button" type="button" id="forward" data-label="forward"><span data-icon="forward"></span></button>
+              </div>
+              <div class="buttons">
+                <button class="icon-button" type="button" id="volume" data-label="mute"><span data-icon="volume"></span></button>
+                <button class="icon-button subtitle-toggle" type="button" id="subtitle-toggle" data-label="chineseSubtitles" aria-pressed="true" hidden>CC</button>
+                <button class="icon-button chat-open" type="button" id="open-chat" data-label="openChat" aria-expanded="false" aria-controls="chat-panel" aria-describedby="chat-unread">
+                  <span class="chat-glyph" aria-hidden="true">•••</span><span class="unread-badge" aria-hidden="true" hidden></span>
+                </button>
+                <span id="chat-unread" class="visually-hidden"></span>
+                <button class="icon-button" type="button" id="fullscreen" data-label="fullscreen"><span data-icon="fullscreen"></span></button>
+              </div>
+            </div>
+            <div class="reactions" id="emoji-buttons" role="group" data-label="reactions"></div>
+          </div>
+          <div class="bursts" id="bursts" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <div class="chat-home" id="chat-home">
+        <section class="chat" id="chat-panel" aria-labelledby="chat-title">
+          <header class="chat-header">
+            <h2 id="chat-title" data-t="chat">Chat</h2>
+            <button class="chat-close" id="close-chat" type="button" data-label="closeChat"><span aria-hidden="true">×</span></button>
+          </header>
+          <div class="message-area">
+            <div id="messages" class="messages" role="log" aria-live="polite" aria-label="Messages" data-label="messages">
+              <p class="chat-empty" id="chat-empty" data-t="chatEmpty">Say hello 👋</p>
+            </div>
+            <button class="chat-latest" id="chat-latest" type="button" data-t="latest" hidden>Latest messages</button>
+          </div>
+          <form id="chat-form" class="chat-form">
+            <textarea id="message" rows="1" maxlength="500" enterkeyhint="send" autocomplete="off" data-placeholder="message" data-label="message" placeholder="Message…"></textarea>
+            <button type="submit" class="send" data-label="send" disabled><span data-icon="send"></span></button>
+          </form>
+          <p class="chat-error" id="chat-error" role="alert" hidden></p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
